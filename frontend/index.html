@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamShield AI</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<nav>
+  <div class="logo"><span class="shield">🛡️</span>ScamShield <b>AI</b></div>
+  <div class="tabs"><button data-tab="scan" class="on">Scanner</button><button data-tab="stats">Performance</button></div>
+  <div class="status"><i></i>System active</div>
+</nav>
+<main id="scan">
+  <section class="left">
+    <h1>Is that SMS <em>a scam?</em></h1>
+    <p class="sub">Paste any SMS. We'll tell you if it's a scam.</p>
+    <div class="examples" id="examples"></div>
+    <div class="card">
+      <textarea id="msg" maxlength="5000" placeholder="Paste the message here..."></textarea>
+      <button id="go">Scan message →</button>
+    </div>
+    <div class="card history">
+      <div class="head"><h3>Scan history</h3><button id="clear">Clear</button></div>
+      <ul id="history"></ul>
+    </div>
+  </section>
+  <section class="right card" id="result">
+    <div class="gauge">
+      <svg viewBox="0 0 220 130">
+        <path class="track" d="M20 115 A90 90 0 0 1 200 115"/>
+        <path id="arc" d="M20 115 A90 90 0 0 1 200 115" pathLength="100"/>
+      </svg>
+      <div class="num"><span id="pct">--</span><small>scam probability</small></div>
+    </div>
+    <div id="verdict" class="verdict">Waiting for a message</div>
+    <div id="details" hidden>
+      <h4>Warning signs</h4><div id="chips"></div>
+      <h4>What the model read</h4><div id="text" class="text"></div>
+      <h4>What should I do?</h4><ul id="advice"></ul>
+      <a class="report" href="https://cybercrime.gov.in" target="_blank" rel="noopener">🚨 Report at cybercrime.gov.in</a>
+      <p class="help">Lost money? Call the cyber fraud helpline <b>1930</b> right away.</p>
+    </div>
+  </section>
+</main>
+<main id="stats" hidden>
+  <h1>How well does it <em>work?</em></h1>
+  <div id="metrics" class="metrics"></div>
+  <p class="note">The Indian messages are synthetic. That score is 4-fold cross-validation by template: each message pattern is tested by a model that never trained on it. The live scanner is trained on all templates, so messages resembling them will score better than truly new scams.</p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
