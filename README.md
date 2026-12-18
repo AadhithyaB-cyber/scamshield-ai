@@ -31,3 +31,4 @@ Open http://127.0.0.1:8000. The first run trains the model (a few seconds). Ctrl
     run.py      starts everything
 
 To retrain: python -m backend.train
+https://scamshield-ai-3of2.onrender.com/
